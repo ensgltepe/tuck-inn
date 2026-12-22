@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuck Inn: Cozy Sleep Puzzle</title>
+<meta name="description" content="A cozy puzzle for iPhone and iPad. Fit every sleepy guest in one bed.">
+<meta name="theme-color" content="#17143F">
+<meta property="og:title" content="Tuck Inn: Cozy Sleep Puzzle">
+<meta property="og:description" content="Fit every sleepy guest in one bed. Free for iPhone and iPad.">
+<meta property="og:image" content="https://ensgltepe.github.io/tuck-inn/get/share.jpg">
+<meta property="og:url" content="https://ensgltepe.github.io/tuck-inn/get/">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<!--
+  Landing page for ads. Links for the ads:
+    /get/?l=es&c=story      l = en | es | pt (left out: the phone's language)      c = play | story | cast (left out: story)
+  The headline repeats the promise of the ad the visitor tapped. The button opens the App Store; nothing opens by itself.
+-->
+<style>
+  :root { --night: #17143F; --cream: #FFF7EA; --gold: #FFD34D; --ink: #2A1F5C; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(130% 620px at 50% 0, #4A3C95 0, #2A2363 48%, var(--night) 100%) no-repeat var(--night); color: var(--cream);
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+  main { max-width: 480px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 20px 120px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; }
+  .brand img { width: 44px; height: 44px; border-radius: 11px; }
+  .brand small { display: block; font-size: 13px; font-weight: 600; opacity: .75; line-height: 1.2; }
+  .hero { display: block; width: calc(100% + 16px); margin: 12px -8px 0; height: auto; aspect-ratio: 1000 / 560; }
+  h1 { margin: 10px 0 6px; font-size: clamp(29px, 8.6vw, 38px); line-height: 1.08; font-weight: 900; letter-spacing: -.01em; text-wrap: balance; }
+  .lead { margin: 0 0 18px; font-size: 17px; opacity: .9; text-wrap: pretty; }
+  .btn { display: block; padding: 17px 20px 19px; border-radius: 20px; background: var(--gold); color: #3A2A00; font-size: 20px; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 6px 0 #C9971C; }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #C9971C; }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .note { margin: 14px 0 0; font-size: 14px; opacity: .75; text-align: center; }
+  .shots { display: flex; gap: 12px; margin: 30px -20px 0; padding: 0 20px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 20px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shots img { flex: none; width: 62%; max-width: 240px; height: auto; aspect-ratio: 480 / 1044; border-radius: 22px; scroll-snap-align: start; background: #33298A; }
+  ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
+  li b { display: block; font-size: 17px; } li span { opacity: .82; font-size: 15px; }
+  footer { margin-top: 34px; font-size: 13px; opacity: .8; } footer a { color: inherit; margin-right: 16px; display: inline-block; padding: 6px 0; }
+  .bar { position: fixed; inset: auto 0 0; padding: 12px 20px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(23, 20, 63, 0), var(--night) 34%); transform: translateY(110%); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .bar.on { transform: none; visibility: visible; } .bar .btn { max-width: 440px; margin: 0 auto; }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="icon.png" alt="" width="44" height="44"><div>Tuck Inn<small data-t="sub">Cozy Sleep Puzzle</small></div></div>
+  <img class="hero" src="hero.webp" width="1000" height="560" alt="" fetchpriority="high">
+  <h1 data-t="h1">One bed. Six sleepy friends.</h1>
+  <p class="lead" data-t="lead">Can you fit everyone in? Drag each guest into bed, and when it's full, the lights go out.</p>
+  <a class="btn store" data-t="btn" href="https://apps.apple.com/app/id6841151537">Get it on the App Store</a>
+  <p class="note" data-t="note">Free for iPhone and iPad. Contains ads and in-app purchases.</p>
+  <div class="shots" id="shots"></div>
+  <ul>
+    <li><b data-t="a1">No timers, no lives</b><span data-t="a2">Take as long as you like. There is no way to lose.</span></li>
+    <li><b data-t="b1">25 guests with opinions</b><span data-t="b2">One snores. One is scared of the dark. One wants the top row.</span></li>
+    <li><b data-t="c1">A new puzzle every day</b><span data-t="c2">A few quiet minutes before bed, also offline.</span></li>
+  </ul>
+  <footer><a href="../en/privacy.html" data-t="privacy">Privacy</a><a href="../en/support.html" data-t="support">Support</a></footer>
+</main>
+<div class="bar" id="bar"><a class="btn store" data-t="btn" href="https://apps.apple.com/app/id6841151537">Get it on the App Store</a></div>
+<script>
+(function () {
+  var T = {
+    en: { sub: 'Cozy Sleep Puzzle', btn: 'Get it on the App Store', note: 'Free for iPhone and iPad. Contains ads and in-app purchases.',
+      play: ['Night 2 is easy. Night 100?', 'Drag each sleepy guest into bed. Every night the bed gets fuller.'],
+      story: ['One bed. Six sleepy friends.', "Can you fit everyone in? Drag each guest into bed, and when it's full, the lights go out."],
+      cast: ['One snores. One hates snoring.', 'They share a bed. Fit everyone in and keep them all happy.'],
+      a1: 'No timers, no lives', a2: 'Take as long as you like. There is no way to lose.', b1: '25 guests with opinions', b2: 'One snores. One is scared of the dark. One wants the top row.', c1: 'A new puzzle every day', c2: 'A few quiet minutes before bed, also offline.', privacy: 'Privacy', support: 'Support', shot: 'Game screen' },
+    es: { sub: 'Un puzzle para dormir', btn: 'Descargar en App Store', note: 'Gratis para iPhone y iPad. Incluye anuncios y compras dentro de la app.',
+      play: ['La noche 2 es fácil. ¿Y la 100?', 'Arrastra a cada huésped a la cama. Cada noche hay menos espacio.'],
+      story: ['Una cama. Seis amigos con sueño.', '¿Puedes acomodar a todos? Arrastra a cada huésped a la cama y, cuando esté llena, se apagan las luces.'],
+      cast: ['Uno ronca. Otro odia los ronquidos.', 'Y comparten cama. Acomoda a todos y que nadie se queje.'],
+      a1: 'Sin límite de tiempo, sin vidas', a2: 'Juega a tu ritmo. No hay forma de perder.', b1: '25 huéspedes con carácter', b2: 'Uno ronca. Otro le teme a la oscuridad. Otro quiere la fila de arriba.', c1: 'Un puzzle nuevo cada día', c2: 'Unos minutos de calma antes de dormir, también sin internet.', privacy: 'Privacidad (en inglés)', support: 'Ayuda (en inglés)', shot: 'Pantalla del juego' },
+    pt: { sub: 'Um puzzle para dormir', btn: 'Baixar na App Store', note: 'Grátis para iPhone e iPad. Contém anúncios e compras no app.',
+      play: ['A noite 2 é fácil. E a 100?', 'Arraste cada hóspede para a cama. A cada noite sobra menos espaço.'],
+      story: ['Uma cama. Seis amigos com sono.', 'Você consegue acomodar todos? Arraste cada hóspede para a cama e, quando ela enche, as luzes se apagam.'],
+      cast: ['Um ronca. Outro odeia ronco.', 'E eles dividem a cama. Acomode todo mundo sem ninguém reclamar.'],
+      a1: 'Sem limite de tempo, sem vidas', a2: 'Jogue no seu ritmo. Não tem como perder.', b1: '25 hóspedes cheios de manias', b2: 'Um ronca. Outro tem medo do escuro. Outro quer a fileira de cima.', c1: 'Um puzzle novo todo dia', c2: 'Uns minutos de calma antes de dormir, até sem internet.', privacy: 'Privacidade (em inglês)', support: 'Ajuda (em inglês)', shot: 'Tela do jogo' }
+  };
+  var q = new URLSearchParams(location.search);
+  var l = (q.get('l') || navigator.language || 'en').slice(0, 2).toLowerCase(); if (!T.hasOwnProperty(l)) l = 'en';
+  var c = q.get('c'); if (c !== 'play' && c !== 'cast') c = 'story';
+  var t = T[l]; t.h1 = t[c][0]; t.lead = t[c][1];
+  document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
+  document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t[e.getAttribute('data-t')]; });
+  var s = document.getElementById('shots');
+  for (var i = 1; i <= 4; i++) { var m = new Image(480, 1044); m.loading = 'lazy'; m.alt = t.shot + ' ' + i; m.src = l + '-' + i + '.webp'; s.appendChild(m); }
+  // the second button shows up once the first one has scrolled away
+  var bar = document.getElementById('bar');
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { bar.classList.toggle('on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(document.querySelector('main .store'));
+})();
+</script>
+</body>
+</html>
