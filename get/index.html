@@ -95,6 +95,10 @@ html{scroll-padding-bottom:112px}
   var s = document.getElementById('shots');
   for (var i = 1; i <= 4; i++) { var m = new Image(480, 1044); m.loading = 'lazy'; m.alt = t.shot + ' ' + i; m.src = l + '-' + i + '.webp'; s.appendChild(m); }
   const install=document.querySelector('.install');
+  // Group the ad variants by language. Never pass a click ID to Apple.
+  if(q.get('l')===l && q.get('c')===c){
+    install.href='https://apps.apple.com/app/apple-store/id6841151537?pt=129591101&ct=meta_tuck_'+l+'&mt=8';
+  }
  const labels={en:['Free on the App Store','Get'],tr:['App Store’da ücretsiz','İndir'],es:['Gratis en App Store','Descargar'],pt:['Grátis na App Store','Baixar'],de:['Gratis im App Store','Laden'],fr:['Gratuit sur l’App Store','Obtenir'],it:['Gratis su App Store','Scarica']}[l];
  install.querySelector('small').textContent=labels[0];
  install.querySelector('em').textContent=labels[1];
