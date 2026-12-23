@@ -70,6 +70,11 @@ html{scroll-padding-bottom:112px}
 <script>
 (function () {
   var T = {
+    tr: { sub: 'Uyku Bulmacası', note: 'iPhone ve iPad için ücretsiz. Reklam ve uygulama içi satın alma içerir.',
+      play: ['İkisi de sığar mı?', 'Kediyi yatağa yerleştirirken köpeğe de yer bırak. Her gece biraz daha zorlaşıyor.'],
+      story: ['Tek yatak, altı uykulu dost.', 'Hepsini yatağa sığdırabilir misin? Son misafir de yerini alınca ışıklar söner.'],
+      cast: ['Biri horluyor, diğeri horlamaya dayanamıyor.', 'Aynı yatağı paylaşacaklar. Herkesin rahat edeceği bir düzen bulabilir misin?'],
+      a1: 'Süre yok, can sınırı yok', a2: 'Acele etmeden istediğin kadar dene.', b1: '25 farklı misafir', b2: 'Kimi karanlıktan korkar, kimi en üst sırayı ister.', c1: 'Her gün yeni bir bulmaca', c2: 'Uyumadan önce birkaç dakika oyna. İnternetsiz de çalışır.', privacy: 'Gizlilik', support: 'Destek', shot: 'Oyun ekranı' },
     en: { sub: 'Cozy Sleep Puzzle', note: 'Free for iPhone and iPad. Contains ads and in-app purchases.',
       play: ['Night 2 is easy. Night 100?', 'Drag each sleepy guest into bed. Every night the bed gets fuller.'],
       story: ['One bed. Six sleepy friends.', "Can you fit everyone in? Drag each guest into bed, and when it's full, the lights go out."],
@@ -92,6 +97,11 @@ html{scroll-padding-bottom:112px}
   var t = T[l]; t.h1 = t[c][0]; t.lead = t[c][1];
   document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
   document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t[e.getAttribute('data-t')]; });
+  if(l==='tr'){
+    document.querySelector('[data-t="privacy"]').href='../tr/privacy.html';
+    document.querySelector('[data-t="support"]').href='../tr/support.html';
+    document.title='Tuck Inn · Uyku Bulmacası';
+  }
   var s = document.getElementById('shots');
   for (var i = 1; i <= 4; i++) { var m = new Image(480, 1044); m.loading = 'lazy'; m.alt = t.shot + ' ' + i; m.src = l + '-' + i + '.webp'; s.appendChild(m); }
   const install=document.querySelector('.install');
